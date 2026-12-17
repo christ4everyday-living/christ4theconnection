@@ -119,10 +119,11 @@
       min-height: 76px;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 14px;
       padding: 13px 16px;
       color: #fff;
-      text-align: left;
+      text-align: center;
       background: rgba(0, 0, 0, 0.28);
       border: 1px solid #d4af37;
       border-radius: 12px;
@@ -151,21 +152,35 @@
 
     .live-dot.is-live {
       background: #ff2a2a;
-      box-shadow: 0 0 8px #ff2a2a, 0 0 18px rgba(255, 42, 42, 0.85);
+      box-shadow: 0 0 10px #ff2a2a, 0 0 24px rgba(255, 42, 42, 0.95), 0 0 36px rgba(255, 42, 42, 0.55);
       animation: live-pulse 1.2s ease-in-out infinite;
     }
 
     @keyframes live-pulse {
-      50% { opacity: 0.55; }
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+        box-shadow: 0 0 10px #ff2a2a, 0 0 24px rgba(255, 42, 42, 0.95), 0 0 36px rgba(255, 42, 42, 0.55);
+      }
+      50% {
+        opacity: 0.9;
+        transform: scale(1.12);
+        box-shadow: 0 0 14px #ff2a2a, 0 0 32px rgba(255, 42, 42, 1), 0 0 48px rgba(255, 42, 42, 0.7);
+      }
     }
 
     .live-copy {
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 4px;
     }
 
     .live-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
       font-size: 17px;
       font-weight: 700;
     }
@@ -214,7 +229,8 @@
 
     .modal-overlay[hidden],
     .room-view[hidden],
-    .offline-dialog[hidden] {
+    .offline-dialog[hidden],
+    .live-reminder[hidden] {
       display: none;
     }
 
@@ -275,6 +291,23 @@
     .offline-dialog p {
       margin: 0 0 20px;
       line-height: 1.5;
+    }
+
+    .live-reminder {
+      width: min(90vw, 380px);
+      padding: 20px 24px;
+      box-sizing: border-box;
+      color: #fff;
+      text-align: center;
+      background: rgba(28, 22, 16, 0.98);
+      border: 1px solid #d4af37;
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      line-height: 1.5;
+    }
+
+    .live-reminder p {
+      margin: 0;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -498,9 +531,11 @@
     <div class="home-bottom">
       <div class="home-navigation">
         <button class="live-connection-btn" id="liveConnectionButton" type="button" onclick="openLiveConnection()">
-          <span class="live-dot" id="liveStatusDot" aria-hidden="true"></span>
           <span class="live-copy">
-            <span class="live-label">Live Connection</span>
+            <span class="live-label">
+              <span class="live-dot" id="liveStatusDot" aria-hidden="true"></span>
+              Live Connection
+            </span>
             <span class="live-schedule">Sunday &bull; 9:30 AM</span>
           </span>
         </button>
@@ -595,6 +630,9 @@
       <p>Room is not live right now. Join us Sundays at 9:30 AM EST.</p>
       <button class="modal-close-btn" type="button" onclick="closeConnectionModal()">Close</button>
     </div>
+    <div class="live-reminder" id="liveReminder" role="status" aria-live="polite" tabindex="-1" hidden>
+      <p>Please type your name in the conference room.</p>
+    </div>
   </div>
     
   <script>
@@ -613,9 +651,11 @@
     const connectionModal = document.getElementById('connectionModal');
     const roomView = document.getElementById('roomView');
     const offlineView = document.getElementById('offlineView');
+    const liveReminder = document.getElementById('liveReminder');
     const jitsiContainer = document.getElementById('jitsiContainer');
     let jitsiApi = null;
     let jitsiScriptPromise = null;
+    let liveReminderTimeout = null;
 
     function isLiveConnectionTime(date = new Date()) {
       return true;
@@ -653,43 +693,59 @@
     function openLiveConnection() {
       connectionModal.hidden = false;
       const isLive = isLiveConnectionTime();
-      roomView.hidden = !isLive;
+      roomView.hidden = true;
       offlineView.hidden = isLive;
+      liveReminder.hidden = true;
 
       if (!isLive) {
         offlineView.querySelector('button').focus();
         return;
       }
 
-      roomView.querySelector('button').focus();
-      loadJitsiExternalApi().then(() => {
-        if (connectionModal.hidden || roomView.hidden || jitsiApi) {
+      liveReminder.hidden = false;
+      liveReminder.focus();
+      liveReminderTimeout = window.setTimeout(() => {
+        liveReminderTimeout = null;
+        if (connectionModal.hidden) {
           return;
         }
-        jitsiApi = new window.JitsiMeetExternalAPI('meet.jit.si', {
-          roomName: 'Christ4EveryDayLiving',
-          parentNode: jitsiContainer,
-          width: '100%',
-          height: '100%',
-          configOverwrite: {
-            disableChat: true,
-            disableDeepLinking: true
-          },
-          interfaceConfigOverwrite: {
-            TOOLBAR_BUTTONS: [
-              'microphone', 'camera', 'closedcaptions', 'desktop', 'fullscreen',
-              'hangup', 'profile', 'raisehand', 'settings', 'videoquality',
-              'filmstrip', 'tileview', 'select-background'
-            ]
+
+        liveReminder.hidden = true;
+        roomView.hidden = false;
+        roomView.querySelector('button').focus();
+        loadJitsiExternalApi().then(() => {
+          if (connectionModal.hidden || roomView.hidden || jitsiApi) {
+            return;
           }
+          jitsiApi = new window.JitsiMeetExternalAPI('meet.jit.si', {
+            roomName: 'Christ4EveryDayLiving',
+            parentNode: jitsiContainer,
+            width: '100%',
+            height: '100%',
+            configOverwrite: {
+              disableChat: true,
+              disableDeepLinking: true
+            },
+            interfaceConfigOverwrite: {
+              TOOLBAR_BUTTONS: [
+                'microphone', 'camera', 'closedcaptions', 'desktop', 'fullscreen',
+                'hangup', 'profile', 'raisehand', 'settings', 'videoquality',
+                'filmstrip', 'tileview', 'select-background'
+              ]
+            }
+          });
+        }).catch(error => {
+          console.error(error);
+          jitsiContainer.textContent = 'Unable to load the live room. Please try again later.';
         });
-      }).catch(error => {
-        console.error(error);
-        jitsiContainer.textContent = 'Unable to load the live room. Please try again later.';
-      });
+      }, 3000);
     }
 
     function closeConnectionModal() {
+      if (liveReminderTimeout !== null) {
+        clearTimeout(liveReminderTimeout);
+        liveReminderTimeout = null;
+      }
       try {
         if (jitsiApi) {
           jitsiApi.dispose();
@@ -697,6 +753,7 @@
       } finally {
         jitsiApi = null;
         jitsiContainer.replaceChildren();
+        liveReminder.hidden = true;
         connectionModal.hidden = true;
         liveConnectionButton.focus();
       }
