@@ -34,11 +34,252 @@
       position: relative;
     }
 
-    #home { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('home-bg.png'); }
+    #home { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('home-bg-new.jpg'); }
     #audio { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('audio-bg.png'); }
     #video { background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('video-bg.png'); }
 
     .page.active { display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+
+    #home.page.active {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      max-width: none;
+      height: 100vh;
+      height: 100dvh;
+      padding: clamp(16px, 4vh, 36px) clamp(16px, 5vw, 48px);
+      border-radius: 0;
+      background-repeat: no-repeat;
+      background-position: center;
+      box-shadow: none;
+    }
+
+    #home .header-group {
+      width: min(100%, 560px);
+      margin: 0;
+      padding: 18px 22px 20px;
+      box-sizing: border-box;
+      background: rgba(28, 22, 16, 0.78);
+      border: 1px solid #d4af37;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    #home .main-title {
+      margin: 0 0 6px;
+      color: #fff;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-shadow: none;
+    }
+
+    #home .sub-title {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(32px, 8vw, 44px);
+      line-height: 1.1;
+      text-shadow: none;
+    }
+
+    .header-divider {
+      width: 72px;
+      height: 1px;
+      margin: 14px auto 10px;
+      background: #d4af37;
+      border: 0;
+    }
+
+    .home-tagline {
+      margin: 0;
+      color: #d4af37;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .home-bottom {
+      width: min(100%, 560px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .home-navigation {
+      width: 100%;
+      padding: 14px;
+      box-sizing: border-box;
+      background: rgba(28, 22, 16, 0.82);
+      border: 1px solid rgba(212, 175, 55, 0.8);
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .live-connection-btn {
+      width: 100%;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      color: #fff;
+      text-align: left;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid #d4af37;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .live-connection-btn:hover,
+    .live-connection-btn:focus-visible {
+      background: rgba(0, 0, 0, 0.46);
+    }
+
+    .live-connection-btn:focus-visible,
+    .home-nav-btn:focus-visible,
+    .modal-close-btn:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .live-dot {
+      width: 12px;
+      height: 12px;
+      flex: 0 0 12px;
+      border-radius: 50%;
+      background: #d4af37;
+    }
+
+    .live-dot.is-live {
+      background: #ff2a2a;
+      box-shadow: 0 0 8px #ff2a2a, 0 0 18px rgba(255, 42, 42, 0.85);
+      animation: live-pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes live-pulse {
+      50% { opacity: 0.55; }
+    }
+
+    .live-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .live-label {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .live-schedule {
+      color: #d4af37;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .home-nav-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    #home .home-nav-btn {
+      flex: 1;
+      margin: 0;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      box-shadow: none;
+    }
+
+    #home .home-nav-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    #home .footer-copyright {
+      margin: 0;
+      color: #fff;
+      opacity: 0.9;
+      text-align: center;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.88);
+    }
+
+    .modal-overlay[hidden],
+    .room-view[hidden],
+    .offline-dialog[hidden] {
+      display: none;
+    }
+
+    .room-view {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: #1c1610;
+    }
+
+    .modal-topbar {
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 16px;
+      box-sizing: border-box;
+      color: #fff;
+      background: rgba(28, 22, 16, 0.98);
+      border-bottom: 1px solid #d4af37;
+    }
+
+    .modal-close-btn {
+      padding: 9px 14px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      background: #6e473b;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .jitsi-container {
+      flex: 1;
+      min-height: 0;
+    }
+
+    .offline-dialog {
+      width: min(90vw, 440px);
+      padding: 26px;
+      box-sizing: border-box;
+      color: #fff;
+      text-align: center;
+      background: rgba(28, 22, 16, 0.96);
+      border: 1px solid #d4af37;
+      border-radius: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .offline-dialog h2 {
+      margin: 0 0 12px;
+      color: #d4af37;
+    }
+
+    .offline-dialog p {
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot.is-live { animation: none; }
+    }
 
     .header-group {
       width: 100%;
@@ -251,13 +492,26 @@
     <div class="header-group">
       <p class="main-title">Christ 4 Every Day Living</p>
       <h1 class="sub-title">The Connection</h1>
+      <hr class="header-divider">
+      <p class="home-tagline">Real Talk &amp; Uncompromised Truth</p>
     </div>
-    <div class="btn-group">
-      <button class="nav-btn" onclick="showPage('audio')">Go to Audio</button>
-      <button class="nav-btn" onclick="showPage('video')">Go to Video</button>
-    </div>
-    <div class="footer-copyright">
-      &copy; 2026 Christ 4 Every Day Living. All Rights Reserved.
+    <div class="home-bottom">
+      <div class="home-navigation">
+        <button class="live-connection-btn" id="liveConnectionButton" type="button" onclick="openLiveConnection()">
+          <span class="live-dot" id="liveStatusDot" aria-hidden="true"></span>
+          <span class="live-copy">
+            <span class="live-label">Live Connection</span>
+            <span class="live-schedule">Sunday &bull; 9:30 AM</span>
+          </span>
+        </button>
+        <div class="home-nav-row">
+          <button class="nav-btn home-nav-btn" onclick="showPage('audio')">Go to Audio</button>
+          <button class="nav-btn home-nav-btn" onclick="showPage('video')">Go to Video</button>
+        </div>
+      </div>
+      <div class="footer-copyright">
+        &copy; 2026 Christ 4 Every Day Living. All Rights Reserved.
+      </div>
     </div>
   </div>
 
@@ -327,6 +581,21 @@
       &copy; 2026 Christ 4 Every Day Living. All Rights Reserved.
     </div>
   </div>
+
+  <div class="modal-overlay" id="connectionModal" role="dialog" aria-modal="true" aria-label="Live Connection" hidden>
+    <div class="room-view" id="roomView" hidden>
+      <div class="modal-topbar">
+        <strong>Christ4EveryDayLiving</strong>
+        <button class="modal-close-btn" type="button" onclick="closeConnectionModal()">Close / Leave Room</button>
+      </div>
+      <div class="jitsi-container" id="jitsiContainer"></div>
+    </div>
+    <div class="offline-dialog" id="offlineView" hidden>
+      <h2>Live Connection</h2>
+      <p>Room is not live right now. Join us Sundays at 9:30 AM EST.</p>
+      <button class="modal-close-btn" type="button" onclick="closeConnectionModal()">Close</button>
+    </div>
+  </div>
     
   <script>
     function showPage(pageId) { 
@@ -338,6 +607,120 @@
     function playAudio() { audio.play(); }
     function pauseAudio() { audio.pause(); }
     function stopAudio() { audio.pause(); audio.currentTime = 0; }
+
+    const liveConnectionButton = document.getElementById('liveConnectionButton');
+    const liveStatusDot = document.getElementById('liveStatusDot');
+    const connectionModal = document.getElementById('connectionModal');
+    const roomView = document.getElementById('roomView');
+    const offlineView = document.getElementById('offlineView');
+    const jitsiContainer = document.getElementById('jitsiContainer');
+    let jitsiApi = null;
+    let jitsiScriptPromise = null;
+
+    function isLiveConnectionTime(date = new Date()) {
+      const easternTime = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+      }).formatToParts(date);
+      const parts = Object.fromEntries(easternTime.map(part => [part.type, part.value]));
+      const minutesSinceMidnight = Number(parts.hour) * 60 + Number(parts.minute);
+      return parts.weekday === 'Sun' &&
+        minutesSinceMidnight >= 9 * 60 &&
+        minutesSinceMidnight <= 10 * 60 + 30;
+    }
+
+    function updateLiveConnectionStatus() {
+      const isLive = isLiveConnectionTime();
+      liveStatusDot.classList.toggle('is-live', isLive);
+      liveConnectionButton.setAttribute(
+        'aria-label',
+        isLive ? 'Live Connection, live now' : 'Live Connection, not live now'
+      );
+    }
+
+    function loadJitsiExternalApi() {
+      if (window.JitsiMeetExternalAPI) {
+        return Promise.resolve();
+      }
+      if (!jitsiScriptPromise) {
+        jitsiScriptPromise = new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://meet.jit.si/external_api.js';
+          script.async = true;
+          script.onload = resolve;
+          script.onerror = () => {
+            jitsiScriptPromise = null;
+            reject(new Error('Unable to load the Jitsi Meet API.'));
+          };
+          document.head.appendChild(script);
+        });
+      }
+      return jitsiScriptPromise;
+    }
+
+    function openLiveConnection() {
+      connectionModal.hidden = false;
+      const isLive = isLiveConnectionTime();
+      roomView.hidden = !isLive;
+      offlineView.hidden = isLive;
+
+      if (!isLive) {
+        offlineView.querySelector('button').focus();
+        return;
+      }
+
+      roomView.querySelector('button').focus();
+      loadJitsiExternalApi().then(() => {
+        if (connectionModal.hidden || roomView.hidden || jitsiApi) {
+          return;
+        }
+        jitsiApi = new window.JitsiMeetExternalAPI('meet.jit.si', {
+          roomName: 'Christ4EveryDayLiving',
+          parentNode: jitsiContainer,
+          width: '100%',
+          height: '100%',
+          configOverwrite: {
+            disableChat: true,
+            disableDeepLinking: true
+          },
+          interfaceConfigOverwrite: {
+            TOOLBAR_BUTTONS: [
+              'microphone', 'camera', 'closedcaptions', 'desktop', 'fullscreen',
+              'hangup', 'profile', 'raisehand', 'settings', 'videoquality',
+              'filmstrip', 'tileview', 'select-background'
+            ]
+          }
+        });
+      }).catch(error => {
+        console.error(error);
+        jitsiContainer.textContent = 'Unable to load the live room. Please try again later.';
+      });
+    }
+
+    function closeConnectionModal() {
+      try {
+        if (jitsiApi) {
+          jitsiApi.dispose();
+        }
+      } finally {
+        jitsiApi = null;
+        jitsiContainer.replaceChildren();
+        connectionModal.hidden = true;
+        liveConnectionButton.focus();
+      }
+    }
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !connectionModal.hidden) {
+        closeConnectionModal();
+      }
+    });
+
+    updateLiveConnectionStatus();
+    setInterval(updateLiveConnectionStatus, 30000);
 
     function updateTickerDate() {
       var options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
