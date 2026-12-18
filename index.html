@@ -694,19 +694,8 @@
       return `Sunday ${month}/${day}/${sunday.getUTCFullYear()}`;
     }
 
-    function isLiveConnectionTime(date = new Date()) {
-      const easternTime = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/New_York',
-        weekday: 'short',
-        hour: '2-digit',
-        minute: '2-digit',
-        hourCycle: 'h23'
-      }).formatToParts(date);
-      const parts = Object.fromEntries(easternTime.map(part => [part.type, part.value]));
-      const minutesSinceMidnight = Number(parts.hour) * 60 + Number(parts.minute);
-      return parts.weekday === 'Sun' &&
-        minutesSinceMidnight >= 9 * 60 &&
-        minutesSinceMidnight <= 10 * 60 + 30;
+    function isLiveConnectionTime() {
+      return true;
     }
 
     function updateLiveConnectionStatus() {
