@@ -255,6 +255,20 @@
       border-bottom: 1px solid #d4af37;
     }
 
+    .recording-notice {
+      padding: 8px 12px;
+      color: #F5F5F4;
+      font-size: 12px;
+      line-height: 1.4;
+      text-align: center;
+      background: #14100E;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .recording-notice strong {
+      color: #D4AF37;
+    }
+
     .modal-close-btn {
       padding: 9px 14px;
       color: #fff;
@@ -623,6 +637,9 @@
         <strong>Christ4EveryDayLiving</strong>
         <button class="modal-close-btn" type="button" onclick="closeConnectionModal()">Close / Leave Room</button>
       </div>
+      <div class="recording-notice" role="note">
+        <strong>Notice:</strong> Only the host(s) are recorded for broadcast. Visitors are never recorded, seen, or heard.
+      </div>
       <div class="jitsi-container" id="jitsiContainer"></div>
     </div>
     <div class="offline-dialog" id="offlineView" hidden>
@@ -656,6 +673,26 @@
     let jitsiApi = null;
     let jitsiScriptPromise = null;
     let liveReminderTimeout = null;
+
+    function getRollingSundayDate() {
+      const easternDateParts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        weekday: 'short',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(new Date());
+      const parts = Object.fromEntries(easternDateParts.map(part => [part.type, part.value]));
+      const daysUntilSunday = (7 - ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday)) % 7;
+      const sunday = new Date(Date.UTC(
+        Number(parts.year),
+        Number(parts.month) - 1,
+        Number(parts.day) + daysUntilSunday
+      ));
+      const month = String(sunday.getUTCMonth() + 1).padStart(2, '0');
+      const day = String(sunday.getUTCDate()).padStart(2, '0');
+      return `Sunday ${month}/${day}/${sunday.getUTCFullYear()}`;
+    }
 
     function isLiveConnectionTime(date = new Date()) {
       const easternTime = new Intl.DateTimeFormat('en-US', {
@@ -735,7 +772,9 @@
             height: '100%',
             configOverwrite: {
               disableChat: true,
-              disableDeepLinking: true
+              disableDeepLinking: true,
+              subject: getRollingSundayDate(),
+              disableLocalVideoFlip: true
             },
             interfaceConfigOverwrite: {
               TOOLBAR_BUTTONS: [
