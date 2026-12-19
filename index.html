@@ -120,21 +120,16 @@
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
-      align-items: stretch;
-      gap: 10px;
-      padding: 13px 16px;
+      align-items: center;
+      gap: 4px;
+      padding: 10px 16px;
       color: #fff;
+      font: inherit;
       text-align: center;
-      text-decoration: none;
       background: rgba(0, 0, 0, 0.28);
       border: 1px solid #d4af37;
       border-radius: 12px;
       cursor: pointer;
-    }
-
-    .live-meeting-link {
-      color: inherit;
-      text-decoration: none;
     }
 
     .live-connection-btn:hover,
@@ -142,43 +137,19 @@
       background: rgba(0, 0, 0, 0.46);
     }
 
-    .live-meeting-link:focus-visible,
-    .tap-to-call:focus-visible,
+    .live-connection-btn:focus-visible,
+    .live-modal a:focus-visible,
+    .live-modal button:focus-visible,
     .home-nav-btn:focus-visible {
       outline: 2px solid #fff;
       outline-offset: 3px;
     }
 
-    .live-details {
+    .live-copy {
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 4px;
-      font-size: 13px;
-    }
-
-    .live-details p {
-      margin: 0;
-    }
-
-    .live-details strong {
-      color: #d4af37;
-    }
-
-    .tap-to-call {
-      align-self: center;
-      color: #d4af37;
-      font-weight: 700;
-    }
-
-    .off-air-notice {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 8px 10px;
-      color: #d4af37;
-      font-size: 12px;
-      line-height: 1.4;
-      background: rgba(0, 0, 0, 0.35);
-      border-radius: 8px;
     }
 
     .live-dot {
@@ -191,29 +162,21 @@
 
     .live-dot.is-live {
       background: #ff2a2a;
-      box-shadow: 0 0 10px #ff2a2a, 0 0 24px rgba(255, 42, 42, 0.95), 0 0 36px rgba(255, 42, 42, 0.55);
-      animation: live-pulse 1.2s ease-in-out infinite;
+      box-shadow: 0 0 8px #ff2a2a, 0 0 18px rgba(255, 42, 42, 0.85);
+      animation: live-pulse 2.4s ease-in-out infinite;
     }
 
     @keyframes live-pulse {
       0%, 100% {
         opacity: 1;
         transform: scale(1);
-        box-shadow: 0 0 10px #ff2a2a, 0 0 24px rgba(255, 42, 42, 0.95), 0 0 36px rgba(255, 42, 42, 0.55);
+        box-shadow: 0 0 8px #ff2a2a, 0 0 18px rgba(255, 42, 42, 0.85);
       }
       50% {
-        opacity: 0.9;
-        transform: scale(1.12);
-        box-shadow: 0 0 14px #ff2a2a, 0 0 32px rgba(255, 42, 42, 1), 0 0 48px rgba(255, 42, 42, 0.7);
+        opacity: 0.85;
+        transform: scale(1.1);
+        box-shadow: 0 0 12px #ff2a2a, 0 0 26px rgba(255, 42, 42, 0.95);
       }
-    }
-
-    .live-copy {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
     }
 
     .live-label {
@@ -229,6 +192,91 @@
       color: #d4af37;
       font-size: 14px;
       font-weight: 600;
+    }
+
+    .live-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+      background: rgba(0, 0, 0, 0.72);
+    }
+
+    .live-modal-backdrop[hidden] {
+      display: none;
+    }
+
+    .live-modal {
+      width: min(100%, 420px);
+      box-sizing: border-box;
+      padding: 24px;
+      color: #fff;
+      text-align: center;
+      background: #1c1610;
+      border: 1px solid #d4af37;
+      border-radius: 18px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
+    }
+
+    .live-modal-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      color: #fff;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .live-modal-content p {
+      margin: 0;
+    }
+
+    .live-modal-content strong {
+      color: #d4af37;
+    }
+
+    .live-modal-join {
+      display: inline-block;
+      padding: 11px 18px;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      background: #6e473b;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+    }
+
+    .live-modal-call {
+      color: #d4af37;
+      font-weight: 700;
+    }
+
+    .live-modal-notice {
+      padding-top: 12px;
+      color: #d4af37;
+      font-size: 12px;
+      border-top: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    .live-modal-close {
+      margin-top: 20px;
+      padding: 9px 22px;
+      color: #fff;
+      font-weight: 700;
+      background: #6e473b;
+      border: 1px solid #d4af37;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .live-modal-message {
+      width: 100%;
+      color: #d4af37;
+      font-size: 16px;
     }
 
     .home-nav-row {
@@ -255,19 +303,6 @@
       color: #fff;
       opacity: 0.9;
       text-align: center;
-    }
-
-    .recording-notice {
-      width: 100%;
-      max-width: 100%;
-      box-sizing: border-box;
-      padding: 8px 12px;
-      color: #D4AF37;
-      font-size: 12px;
-      line-height: 1.4;
-      background: #14100E;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 8px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -490,25 +525,16 @@
     </div>
     <div class="home-bottom">
       <div class="home-navigation">
-        <div class="live-connection-btn">
-          <a class="live-meeting-link" id="liveConnectionButton"
-             href="https://join.freeconferencecall.com/christ4everydaylivingtheconnect" target="_blank" rel="noopener noreferrer">
+        <button class="live-connection-btn" id="liveConnectionButton"
+                type="button" aria-haspopup="dialog" aria-expanded="false">
           <span class="live-copy">
             <span class="live-label">
               <span class="live-dot" id="liveStatusDot" aria-hidden="true"></span>
               Live Connection
             </span>
-            <span class="live-schedule" id="liveSchedule"></span>
+            <span class="live-schedule">Sunday • 9:30 AM EST</span>
           </span>
-          </a>
-          <div class="live-details">
-            <p>Dial-In Number (US): <strong>(605) 313-9865</strong></p>
-            <p>Access Code: <strong>3910656#</strong></p>
-            <a class="tap-to-call" href="tel:+16053139865,,3910656#">Tap to Call</a>
-          </div>
-          <span class="recording-notice" role="note">Notice: Only the host(s) are recorded for broadcast. Visitors are never recorded, seen, or heard.</span>
-          <span class="off-air-notice" id="offAirNotice" role="status" hidden>Room is not live right now. Join us Sundays at 9:30 AM EST.</span>
-        </div>
+        </button>
         <div class="home-nav-row">
           <button class="nav-btn home-nav-btn" onclick="showPage('audio')">Go to Audio</button>
           <button class="nav-btn home-nav-btn" onclick="showPage('video')">Go to Video</button>
@@ -518,6 +544,14 @@
         &copy; 2026 Christ 4 Every Day Living. All Rights Reserved.
       </div>
     </div>
+  </div>
+
+  <div class="live-modal-backdrop" id="liveConnectionModal" hidden>
+    <section class="live-modal" role="dialog" aria-modal="true"
+             aria-label="Live Connection details" tabindex="-1">
+      <div class="live-modal-content" id="liveModalContent"></div>
+      <button class="live-modal-close" id="liveModalClose" type="button">Close</button>
+    </section>
   </div>
 
   <!-- Page 2: Audio Page -->
@@ -600,26 +634,9 @@
 
     const liveConnectionButton = document.getElementById('liveConnectionButton');
     const liveStatusDot = document.getElementById('liveStatusDot');
-
-    function getRollingSundayDate() {
-      const easternDateParts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/New_York',
-        weekday: 'short',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-      }).formatToParts(new Date());
-      const parts = Object.fromEntries(easternDateParts.map(part => [part.type, part.value]));
-      const daysUntilSunday = (7 - ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday)) % 7;
-      const sunday = new Date(Date.UTC(
-        Number(parts.year),
-        Number(parts.month) - 1,
-        Number(parts.day) + daysUntilSunday
-      ));
-      const month = String(sunday.getUTCMonth() + 1).padStart(2, '0');
-      const day = String(sunday.getUTCDate()).padStart(2, '0');
-      return `Sunday ${month}/${day}/${sunday.getUTCFullYear()}`;
-    }
+    const liveConnectionModal = document.getElementById('liveConnectionModal');
+    const liveModalContent = document.getElementById('liveModalContent');
+    const liveModalClose = document.getElementById('liveModalClose');
 
     function isLiveConnectionTime(date = new Date()) {
       const easternTime = new Intl.DateTimeFormat('en-US', {
@@ -636,18 +653,53 @@
         minutesSinceMidnight <= 10 * 60 + 30;
     }
 
-    document.getElementById('liveSchedule').textContent = `${getRollingSundayDate()} • 9:00 AM - 10:30 AM EST`;
-    const offAirNotice = document.getElementById('offAirNotice');
-
     function updateLiveConnectionStatus() {
       const isLive = isLiveConnectionTime();
       liveStatusDot.classList.toggle('is-live', isLive);
-      offAirNotice.hidden = isLive;
       liveConnectionButton.setAttribute(
         'aria-label',
-        isLive ? 'Live Connection, live now' : 'Live Connection, not live now'
+        isLive ? 'Live Connection, live now. Sunday at 9:30 AM EST.' : 'Live Connection, Sunday at 9:30 AM EST.'
       );
+      if (!liveConnectionModal.hidden) renderLiveModal(isLive);
     }
+
+    function renderLiveModal(isLive = isLiveConnectionTime()) {
+      if (!isLive) {
+        liveModalContent.innerHTML = '<p class="live-modal-message">Live Connection is available on Sundays at 9:30 AM EST.</p>';
+        return;
+      }
+
+      liveModalContent.innerHTML = `
+        <a class="live-modal-join" href="https://join.freeconferencecall.com/christ4everydaylivingtheconnect" target="_blank" rel="noopener noreferrer">Join Online Meeting</a>
+        <p>Dial-In Number (US): <strong>(605) 313-9865</strong></p>
+        <p>Access Code: <strong>3910656#</strong></p>
+        <a class="live-modal-call" href="tel:+16053139865,,3910656#">Tap to Call</a>
+        <p class="live-modal-notice">Notice: Only the host(s) are recorded for broadcast. Visitors are never recorded.</p>
+      `;
+    }
+
+    function openLiveModal() {
+      updateLiveConnectionStatus();
+      renderLiveModal();
+      liveConnectionModal.hidden = false;
+      liveConnectionButton.setAttribute('aria-expanded', 'true');
+      liveModalClose.focus();
+    }
+
+    function closeLiveModal() {
+      liveConnectionModal.hidden = true;
+      liveConnectionButton.setAttribute('aria-expanded', 'false');
+      liveConnectionButton.focus();
+    }
+
+    liveConnectionButton.addEventListener('click', openLiveModal);
+    liveModalClose.addEventListener('click', closeLiveModal);
+    liveConnectionModal.addEventListener('click', event => {
+      if (event.target === liveConnectionModal) closeLiveModal();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !liveConnectionModal.hidden) closeLiveModal();
+    });
 
     updateLiveConnectionStatus();
     setInterval(updateLiveConnectionStatus, 30000);
