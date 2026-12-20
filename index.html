@@ -429,6 +429,10 @@
       margin: auto 0;
       text-shadow: 2px 3px 6px rgba(0,0,0,0.8);
     }
+
+    #video .word-container {
+      margin-top: 20px;
+    }
     
     .play-icon-btn {
       display: inline-block;
@@ -485,21 +489,41 @@
       box-shadow: 0 1px 0 #3D251F, 0 2px 4px rgba(0,0,0,0.6); 
     }
 
-    .audio-icon-btn { 
-      background: #333; 
-      color: white; 
-      border: 1px solid #555; 
-      padding: 8px 16px; 
-      margin: 0 4px; 
-      font-size: 16px; 
-      font-weight: bold;
-      border-radius: 6px; 
-      cursor: pointer; 
-      box-shadow: 0 3px 0 #111; 
+    .audio-controls-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+    .audio-icon-btn {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 40px;
+      padding: 8px;
+      color: #d4af37;
+      background: #1c1610;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #3d251f;
+    }
+    .audio-icon-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+    .audio-icon-btn:hover,
+    .audio-icon-btn:focus-visible {
+      color: #fff;
+      background: #3d251f;
+    }
+    .audio-icon-btn:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
     }
     .audio-icon-btn:active { 
       transform: translateY(2px); 
-      box-shadow: 0 1px 0 #111; 
+      box-shadow: 0 1px 0 #3d251f;
     }
 
     .footer-copyright {
@@ -510,6 +534,55 @@
       text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
       width: 100%;
       line-height: 1.3;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        height: auto;
+        min-height: 100dvh;
+        align-items: flex-start;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      #audio.page.active,
+      #video.page.active {
+        position: relative;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        min-height: 100dvh;
+        padding: clamp(10px, 2.5dvh, 18px) clamp(12px, 4vw, 24px);
+        border-radius: 0;
+        box-shadow: none;
+        gap: 10px;
+      }
+
+      #audio .ticker-wrap {
+        margin-bottom: 0;
+      }
+
+      #audio .word-container,
+      #video .word-container {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+
+      #audio .btn-group,
+      #video .btn-group {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+
+      #audio .footer-copyright,
+      #video .footer-copyright {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+
+      #audio .control-box {
+        margin-bottom: 0;
+      }
     }
   </style>
 </head>
@@ -536,7 +609,7 @@
           </span>
         </button>
         <div class="home-nav-row">
-          <button class="nav-btn home-nav-btn" onclick="showPage('audio')">Go to Audio</button>
+          <button class="nav-btn home-nav-btn" onclick="showPage('audio')">Daily Word</button>
           <button class="nav-btn home-nav-btn" onclick="showPage('video')">Go to Video</button>
         </div>
       </div>
@@ -571,12 +644,19 @@
 
     <div style="width: 100%;">
       <div class="control-box">
-        <p>Audio Track Controls</p>
+        <p>Audio Controls</p>
         <audio id="myAudio" src=""></audio>
         <div class="audio-controls-container">
-          <button class="audio-icon-btn" onclick="playAudio()">Play</button>
-          <button class="audio-icon-btn" onclick="pauseAudio()">Pause</button>
-          <button class="audio-icon-btn" onclick="stopAudio()">Stop</button>
+          <button class="audio-icon-btn" id="audioToggleButton" type="button" onclick="toggleAudioPlayback()" aria-label="Play audio" aria-pressed="false">
+            <svg id="audioToggleIcon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+          </button>
+          <button class="audio-icon-btn" type="button" onclick="stopAudio()" aria-label="Stop audio">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="1"></rect>
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -593,7 +673,7 @@
 
   <!-- Page 3: Video Page -->
   <div id="video" class="page">
-    <div class="word-container" style="margin-top: 20px;">
+    <div class="word-container">
       
       <div class="verse-display-box" style="height: auto; min-height: 120px;">
         <p class="verse-text" style="font-style: normal; margin-bottom: 12px;">
@@ -614,7 +694,7 @@
     </div>
     <div class="btn-group">
       <button class="mini-btn" onclick="showPage('home')">Back Home</button>
-      <button class="mini-btn" onclick="showPage('audio')">Go to Audio</button>
+      <button class="mini-btn" onclick="showPage('audio')">Daily Word</button>
     </div>
     <div class="footer-copyright">
       &copy; 2026 Christ 4 Every Day Living. All Rights Reserved.
@@ -628,9 +708,29 @@
     }
     
     var audio = document.getElementById("myAudio");
-    function playAudio() { audio.play(); }
+    const audioToggleButton = document.getElementById('audioToggleButton');
+    const audioToggleIcon = document.getElementById('audioToggleIcon');
+
+    function updateAudioToggle() {
+      const isPlaying = !audio.paused && !audio.ended;
+      audioToggleButton.setAttribute('aria-label', isPlaying ? 'Pause audio' : 'Play audio');
+      audioToggleButton.setAttribute('aria-pressed', String(isPlaying));
+      audioToggleIcon.innerHTML = isPlaying
+        ? '<rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect>'
+        : '<path d="M8 5v14l11-7z"></path>';
+    }
+
+    function playAudio() { return audio.play(); }
     function pauseAudio() { audio.pause(); }
+    function toggleAudioPlayback() {
+      if (audio.paused || audio.ended) playAudio();
+      else pauseAudio();
+    }
     function stopAudio() { audio.pause(); audio.currentTime = 0; }
+
+    audio.addEventListener('play', updateAudioToggle);
+    audio.addEventListener('pause', updateAudioToggle);
+    audio.addEventListener('ended', updateAudioToggle);
 
     const liveConnectionButton = document.getElementById('liveConnectionButton');
     const liveStatusDot = document.getElementById('liveStatusDot');
