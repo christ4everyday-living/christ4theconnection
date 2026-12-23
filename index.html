@@ -670,14 +670,14 @@
     <div style="width: 100%;">
       <div class="control-box">
         <p>Audio Controls</p>
-        <audio id="myAudio" src=""></audio>
+        <audio id="myAudio" preload="metadata"></audio>
         <div class="audio-controls-container">
-          <button class="audio-icon-btn" id="audioToggleButton" type="button" onclick="toggleAudioPlayback()" aria-label="Play audio" aria-pressed="false">
+          <button class="audio-icon-btn" id="audioToggleButton" type="button" aria-label="Play audio" aria-pressed="false">
             <svg id="audioToggleIcon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M8 5v14l11-7z"></path>
             </svg>
           </button>
-          <button class="audio-icon-btn" type="button" onclick="stopAudio()" aria-label="Stop audio">
+          <button class="audio-icon-btn" id="audioStopButton" type="button" aria-label="Stop audio">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <rect x="6" y="6" width="12" height="12" rx="1"></rect>
             </svg>
@@ -735,6 +735,7 @@
     var audio = document.getElementById("myAudio");
     const audioToggleButton = document.getElementById('audioToggleButton');
     const audioToggleIcon = document.getElementById('audioToggleIcon');
+    const audioStopButton = document.getElementById('audioStopButton');
 
     function updateAudioToggle() {
       const isPlaying = !audio.paused && !audio.ended;
@@ -745,7 +746,12 @@
         : '<path d="M8 5v14l11-7z"></path>';
     }
 
-    function playAudio() { return audio.play(); }
+    function playAudio() {
+      const playback = audio.play();
+      if (playback && typeof playback.catch === 'function') {
+        playback.catch(error => console.error('Unable to play Daily Word audio:', error));
+      }
+    }
     function pauseAudio() { audio.pause(); }
     function toggleAudioPlayback() {
       if (audio.paused || audio.ended) playAudio();
@@ -756,6 +762,8 @@
     audio.addEventListener('play', updateAudioToggle);
     audio.addEventListener('pause', updateAudioToggle);
     audio.addEventListener('ended', updateAudioToggle);
+    audioToggleButton.addEventListener('click', toggleAudioPlayback);
+    audioStopButton.addEventListener('click', stopAudio);
 
     const liveConnectionButton = document.getElementById('liveConnectionButton');
     const liveStatusDot = document.getElementById('liveStatusDot');
@@ -844,7 +852,8 @@
     const day = String(localDate.getDate()).padStart(2, '0');
     const todayString = year + '-' + month + '-' + day;
 
-    document.getElementById('myAudio').src = 'audio-' + todayString + '.mp3';
+    audio.src = `audio/audio-${todayString}.mp3`;
+    audio.load();
 
     const comingSoonVerse = { verse: "Coming soon...", reference: "Coming soon..." };
     const technicalDifficultiesVerse = { verse: "We're having technical difficulties", reference: "Please try again later" };
